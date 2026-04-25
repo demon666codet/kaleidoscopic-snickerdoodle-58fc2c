@@ -1,0 +1,210 @@
+
+<h2 class="sr-only">BG Commerce ULTRA v1000 — визуален конструктор на плъгин модули</h2>
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-sans); }
+.header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1rem 0 1.25rem;
+  border-bottom: 0.5px solid var(--color-border-tertiary);
+  margin-bottom: 1.25rem;
+}
+.header-left { display: flex; align-items: center; gap: 10px; }
+.logo {
+  width: 32px; height: 32px; border-radius: var(--border-radius-md);
+  background: #185FA5; display: flex; align-items: center; justify-content: center;
+}
+.logo svg { width: 16px; height: 16px; }
+.title { font-size: 15px; font-weight: 500; color: var(--color-text-primary); }
+.subtitle { font-size: 12px; color: var(--color-text-secondary); }
+.badge {
+  font-size: 11px; padding: 2px 8px;
+  background: var(--color-background-info); color: var(--color-text-info);
+  border-radius: 999px; font-weight: 500;
+}
+.stats-row {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+  margin-bottom: 1.25rem;
+}
+.stat {
+  background: var(--color-background-secondary);
+  border-radius: var(--border-radius-md);
+  padding: 0.75rem 1rem;
+}
+.stat-label { font-size: 12px; color: var(--color-text-secondary); margin-bottom: 4px; }
+.stat-val { font-size: 20px; font-weight: 500; color: var(--color-text-primary); }
+.stat-val.green { color: #0F6E56; }
+.grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px; margin-bottom: 1.25rem;
+}
+.module-card {
+  background: var(--color-background-primary);
+  border: 0.5px solid var(--color-border-tertiary);
+  border-radius: var(--border-radius-lg);
+  padding: 0.9rem 1rem;
+  cursor: pointer; transition: border-color 0.15s;
+  position: relative;
+}
+.module-card:hover { border-color: var(--color-border-secondary); }
+.module-card.active { border: 2px solid #185FA5; }
+.module-card.inactive { opacity: 0.55; }
+.card-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 8px; }
+.icon {
+  width: 30px; height: 30px; border-radius: var(--border-radius-md);
+  display: flex; align-items: center; justify-content: center; font-size: 14px;
+}
+.toggle {
+  width: 28px; height: 16px; border-radius: 999px;
+  background: var(--color-border-secondary);
+  position: relative; cursor: pointer; transition: background 0.2s;
+  border: none; flex-shrink: 0;
+}
+.toggle.on { background: #185FA5; }
+.toggle::after {
+  content: ''; position: absolute; top: 2px; left: 2px;
+  width: 12px; height: 12px; border-radius: 50%;
+  background: white; transition: left 0.2s;
+}
+.toggle.on::after { left: 14px; }
+.card-name { font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 2px; }
+.card-class { font-size: 11px; color: var(--color-text-secondary); font-family: var(--font-mono); margin-bottom: 8px; }
+.card-desc { font-size: 12px; color: var(--color-text-secondary); line-height: 1.5; }
+.card-method {
+  margin-top: 8px; padding-top: 8px;
+  border-top: 0.5px solid var(--color-border-tertiary);
+  font-size: 11px; font-family: var(--font-mono);
+  color: var(--color-text-tertiary);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.actions {
+  display: flex; gap: 8px; margin-top: 0.5rem;
+}
+.actions button { font-size: 13px; }
+.export-row {
+  background: var(--color-background-secondary);
+  border-radius: var(--border-radius-md);
+  padding: 0.75rem 1rem;
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: 0.5rem;
+}
+.export-label { font-size: 13px; color: var(--color-text-secondary); }
+.export-val { font-size: 13px; font-weight: 500; color: var(--color-text-primary); font-family: var(--font-mono); }
+</style>
+
+<div class="header">
+  <div class="header-left">
+    <div class="logo">
+      <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="2" y="2" width="5" height="5" rx="1" fill="white" opacity="0.9"/>
+        <rect x="9" y="2" width="5" height="5" rx="1" fill="white" opacity="0.7"/>
+        <rect x="2" y="9" width="5" height="5" rx="1" fill="white" opacity="0.7"/>
+        <rect x="9" y="9" width="5" height="5" rx="1" fill="white" opacity="0.5"/>
+      </svg>
+    </div>
+    <div>
+      <div class="title">BG Commerce ULTRA</div>
+      <div class="subtitle">Визуален конструктор на модули</div>
+    </div>
+  </div>
+  <span class="badge">v1000.0</span>
+</div>
+
+<div class="stats-row">
+  <div class="stat"><div class="stat-label">Общо модули</div><div class="stat-val" id="total-count">15</div></div>
+  <div class="stat"><div class="stat-label">Активни</div><div class="stat-val green" id="active-count">15</div></div>
+  <div class="stat"><div class="stat-label">Неактивни</div><div class="stat-val" id="inactive-count">0</div></div>
+  <div class="stat"><div class="stat-label">Размер</div><div class="stat-val">3 KB</div></div>
+</div>
+
+<div class="grid" id="module-grid"></div>
+
+<div class="actions">
+  <button onclick="activateAll()">Активирай всички</button>
+  <button onclick="deactivateAll()">Деактивирай всички</button>
+  <button onclick="sendPrompt('Разшири кода на BG_AI_Engine модула с реална OpenAI интеграция')">Разшири AI модул ↗</button>
+  <button onclick="sendPrompt('Покажи пълния PHP код на всички активни модули в BG Commerce ULTRA')">Генерирай код ↗</button>
+</div>
+
+<div class="export-row">
+  <span class="export-label">Активни модули →</span>
+  <span class="export-val" id="export-val">modules/ai, modules/vendors, modules/pricing …</span>
+</div>
+
+<script>
+const modules = [
+  { key: 'ai', name: 'AI Engine', cls: 'BG_AI_Engine', method: 'generate($t)', desc: 'Генерира AI текст за продукти', color: '#E6F1FB', icon: '🤖', iconBg: '#B5D4F4' },
+  { key: 'import', name: 'Import Engine', cls: 'BG_Import_Engine', method: 'import_csv($f)', desc: 'Импортира продукти от CSV', color: '#EAF3DE', icon: '📥', iconBg: '#C0DD97' },
+  { key: 'vendors', name: 'Vendor System', cls: 'BG_Vendor_System', method: 'commission($a)', desc: 'Управлява комисиони (20%)', color: '#FAEEDA', icon: '🏪', iconBg: '#FAC775' },
+  { key: 'pricing', name: 'Pricing Engine', cls: 'BG_Pricing_Engine', method: 'calc($p)', desc: 'Изчислява цени (×1.4)', color: '#EEEDFE', icon: '💰', iconBg: '#CECBF6' },
+  { key: 'suppliers', name: 'Supplier Manager', cls: 'BG_Supplier_Manager', method: 'sync()', desc: 'Синхронизира доставчици', color: '#E1F5EE', icon: '🚚', iconBg: '#9FE1CB' },
+  { key: 'analytics', name: 'Analytics Engine', cls: 'BG_Analytics_Engine', method: 'track($id)', desc: 'Проследява събития', color: '#FBEAF0', icon: '📊', iconBg: '#F4C0D1' },
+  { key: 'recommendations', name: 'Recommendations', cls: 'BG_Recommendation_Engine', method: 'related($id)', desc: 'Препоръчва свързани продукти', color: '#E6F1FB', icon: '✨', iconBg: '#85B7EB' },
+  { key: 'seo', name: 'SEO Engine', cls: 'BG_SEO_Engine', method: 'meta($t)', desc: 'Генерира SEO мета тагове', color: '#EAF3DE', icon: '🔍', iconBg: '#97C459' },
+  { key: 'fraud', name: 'Fraud Detection', cls: 'BG_Fraud_Detection', method: 'check($o)', desc: 'Открива измамни поръчки', color: '#FCEBEB', icon: '🛡', iconBg: '#F7C1C1' },
+  { key: 'cache', name: 'Cache Engine', cls: 'BG_Cache_Engine', method: 'cache($p)', desc: 'Кешира страници за бързодействие', color: '#F1EFE8', icon: '⚡', iconBg: '#D3D1C7' },
+  { key: 'inventory', name: 'Inventory Engine', cls: 'BG_Inventory_Engine', method: 'update($id,$q)', desc: 'Обновява наличности', color: '#FAEEDA', icon: '📦', iconBg: '#EF9F27' },
+  { key: 'orders', name: 'Order Manager', cls: 'BG_Order_Manager', method: 'process($id)', desc: 'Обработва поръчки', color: '#EEEDFE', icon: '🧾', iconBg: '#AFA9EC' },
+  { key: 'payments', name: 'Payment Engine', cls: 'BG_Payment_Engine', method: 'charge($amount)', desc: 'Обработва плащания', color: '#E1F5EE', icon: '💳', iconBg: '#5DCAA5' },
+  { key: 'reports', name: 'Report Engine', cls: 'BG_Report_Engine', method: 'sales()', desc: 'Генерира отчети за продажби', color: '#FBEAF0', icon: '📋', iconBg: '#ED93B1' },
+  { key: 'marketing', name: 'Marketing Engine', cls: 'BG_Marketing_Engine', method: 'campaign($name)', desc: 'Стартира маркетинг кампании', color: '#FCEBEB', icon: '📣', iconBg: '#F09595' },
+];
+
+const state = {};
+modules.forEach(m => state[m.key] = true);
+
+function updateStats() {
+  const active = Object.values(state).filter(Boolean).length;
+  document.getElementById('active-count').textContent = active;
+  document.getElementById('inactive-count').textContent = modules.length - active;
+  const activeKeys = modules.filter(m => state[m.key]).map(m => 'modules/' + m.key);
+  const preview = activeKeys.slice(0, 3).join(', ') + (activeKeys.length > 3 ? ' …' : '');
+  document.getElementById('export-val').textContent = preview || '(нито един)';
+}
+
+function toggle(key) {
+  state[key] = !state[key];
+  const card = document.getElementById('card-' + key);
+  const tog = document.getElementById('tog-' + key);
+  card.className = 'module-card ' + (state[key] ? 'active' : 'inactive');
+  tog.className = 'toggle ' + (state[key] ? 'on' : '');
+  updateStats();
+}
+
+function activateAll() {
+  modules.forEach(m => { state[m.key] = true; });
+  modules.forEach(m => {
+    document.getElementById('card-' + m.key).className = 'module-card active';
+    document.getElementById('tog-' + m.key).className = 'toggle on';
+  });
+  updateStats();
+}
+
+function deactivateAll() {
+  modules.forEach(m => { state[m.key] = false; });
+  modules.forEach(m => {
+    document.getElementById('card-' + m.key).className = 'module-card inactive';
+    document.getElementById('tog-' + m.key).className = 'toggle';
+  });
+  updateStats();
+}
+
+const grid = document.getElementById('module-grid');
+modules.forEach(m => {
+  const card = document.createElement('div');
+  card.className = 'module-card active';
+  card.id = 'card-' + m.key;
+  card.innerHTML = `
+    <div class="card-top">
+      <div class="icon" style="background:${m.iconBg}; font-size:14px;">${m.icon}</div>
+      <button class="toggle on" id="tog-${m.key}" onclick="toggle('${m.key}')"></button>
+    </div>
+    <div class="card-name">${m.name}</div>
+    <div class="card-class">${m.cls}</div>
+    <div class="card-desc">${m.desc}</div>
+    <div class="card-method">::${m.method}</div>
+  `;
+  grid.appendChild(card);
+});
+</script>
